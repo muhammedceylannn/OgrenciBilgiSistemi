@@ -1,0 +1,108 @@
+﻿@model List<ÖğrenciBilgiSistemi.Models.NotGirisModel>
+@{
+    ViewData["Title"] = "Not İşlemleri";
+    Layout = "_Layout";
+
+    // Controller'dan gelen verileri alıyoruz
+    var dersler = ViewBag.Dersler as List<ÖğrenciBilgiSistemi.Models.Dersler>;
+    int secilenDersId = ViewBag.SecilenDersId != null ? (int)ViewBag.SecilenDersId : 0;
+}
+
+<div class="container mt-4">
+
+    <div class="card mb-4 border-primary">
+        <div class="card-body bg-light">
+            <h5 class="card-title"><i class="fas fa-filter"></i> Önce Ders Seçiniz</h5>
+            <form method="get" action="/Ogretmen/NotGiris">
+                <div class="input-group">
+                    <select name="dersId" class="form-select form-select-lg" onchange="this.form.submit()">
+                        <option value="0">-- Listelemek İçin Bir Ders Seçin --</option>
+                        @if (dersler != null)
+                        {
+                            foreach (var ders in dersler)
+                            {
+                                // Seçili olan dersi listede işaretli getir
+                                if (ders.DersId == secilenDersId)
+                                {
+                                    <option value="@ders.DersId" selected>@ders.DersAdi (@ders.Sinif. Sınıf)</option>
+                                }
+                                else
+                                {
+                                    <option value="@ders.DersId">@ders.DersAdi (@ders.Sinif. Sınıf)</option>
+                                }
+                            }
+                        }
+                    </select>
+                    <button class="btn btn-primary" type="submit">Listele</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (TempData["Mesaj"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check"></i> @TempData["Mesaj"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (secilenDersId > 0 && Model != null)
+    {
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-users"></i> Öğrenci Listesi ve Notlar</span>
+                <span class="badge bg-warning text-dark">Toplam @Model.Count Öğrenci</span>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-bordered table-hover align-middle mb-0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th style="width: 15%;">Öğrenci No</th>
+                            <th style="width: 30%;">Ad Soyad</th>
+                            <th style="width: 15%;">Vize</th>
+                            <th style="width: 15%;">Final</th>
+                            <th style="width: 25%;">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ogrenci in Model)
+                        {
+                            <tr>
+                                <form action="/Ogretmen/NotKaydet" method="post">
+                                    <input type="hidden" name="ogrenciId" value="@ogrenci.OgrenciId" />
+                                    <input type="hidden" name="dersId" value="@secilenDersId" />
+
+                                <td class="text-center">@ogrenci.OgrenciNo</td>
+                                <td class="fw-bold">@ogrenci.AdSoyad</td>
+
+                                <td>
+                                    <input type="number" name="vize" class="form-control text-center"
+                                           value="@ogrenci.Vize" placeholder="Giriniz" required min="0" max="100" />
+                                </td>
+
+                                <td>
+                                    <input type="number" name="final" class="form-control text-center"
+                                           value="@ogrenci.Final" placeholder="Giriniz" required min="0" max="100" />
+                                </td>
+
+                                <td class="text-center">
+                                    <button type="submit" class="btn btn-success btn-sm w-100">
+                                        <i class="fas fa-save"></i> Kaydet / Güncelle
+                                    </button>
+                                </td>
+                                </form>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else if (secilenDersId > 0 && Model.Count == 0)
+    {
+        <div class="alert alert-warning text-center mt-3">
+            Bu dersi alan öğrenci bulunamadı.
+        </div>
+    }
+</div>

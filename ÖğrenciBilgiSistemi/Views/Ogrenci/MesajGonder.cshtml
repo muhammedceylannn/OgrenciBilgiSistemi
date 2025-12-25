@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Mesaj Gönder";
+}
+<h2>Yardım / Mesaj Gönder</h2>
+<p>Öğretmenine veya Sistem Yöneticisine (Admin) mesaj gönder.</p>
+
+<div class="card p-4">
+    <form>
+        <div class="mb-3">
+            <label class="form-label">Kime</label>
+            <select class="form-select">
+                <option>Admin (Teknik Destek)</option>
+                <option>Ahmet Hoca (Veritabanı)</option>
+                <option>Mehmet Hoca (Yazılım)</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Konu</label>
+            <input type="text" class="form-control" placeholder="Örn: Sınav itirazı hk.">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mesajınız</label>
+            <textarea class="form-control" rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Gönder</button>
+    </form>
+</div>

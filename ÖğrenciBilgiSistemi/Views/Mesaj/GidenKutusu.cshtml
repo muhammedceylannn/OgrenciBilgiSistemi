@@ -1,0 +1,73 @@
+﻿@model List<ÖğrenciBilgiSistemi.Models.Mesajlar>
+
+@{
+    ViewData["Title"] = "Giden Kutusu";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Mesaj"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fa fa-check-circle me-2"></i> @TempData["Mesaj"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="fa fa-paper-plane"></i> Giden Kutusu</h3>
+        <div>
+            <a href="/Mesaj/YeniMesaj" class="btn btn-primary">
+                <i class="fa fa-plus"></i> Yeni Mesaj
+            </a>
+            <a href="/Mesaj/GelenKutusu" class="btn btn-outline-secondary">
+                Gelen Kutusu
+            </a>
+        </div>
+    </div>
+    <hr />
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>Alıcı (Kime)</th>
+                    <th>Konu</th>
+                    <th>Tarih</th>
+                    <th>İçerik</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted p-4">
+                            <i class="fa fa-info-circle"></i> Gönderilmiş mesajınız yok.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-success">@m.Alici</td>
+                            <td>@m.Baslik</td>
+                            <td>@m.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                @if (m.Icerik.Length > 50)
+                                {
+                                    @m.Icerik.Substring(0, 50) <text>...</text>
+                                }
+                                else
+                                {
+                                    @m.Icerik
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

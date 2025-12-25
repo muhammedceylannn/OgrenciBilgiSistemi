@@ -1,0 +1,27 @@
+﻿@model ÖğrenciBilgiSistemi.Models.Mesajlar
+@{
+    ViewData["Title"] = "Mesaj Oku";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Konu: @Model.Baslik</h5>
+            <small class="text-muted">@Model.Tarih.ToString("dd.MM.yyyy HH:mm")</small>
+        </div>
+        <div class="card-body">
+            <h6 class="text-primary mb-3"><i class="fa fa-user"></i> Gönderen: @Model.Gonderen</h6>
+            <hr />
+            <p class="lead fs-6">@Model.Icerik</p>
+        </div>
+        <div class="card-footer bg-white">
+            <a href="/Mesaj/GelenKutusu" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Gelen Kutusuna Dön</a>
+
+            <a href="/Mesaj/YeniMesaj?alici=@Model.Gonderen"
+               class="btn btn-primary float-end">
+                <i class="fa fa-reply"></i> Cevap Yaz
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+﻿@model ÖğrenciBilgiSistemi.Models.Duyurular
+
+@{
+    ViewData["Title"] = "Duyuru Detayı";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white p-4">
+            <h2 class="mb-0"><i class="fa fa-bullhorn"></i> @Model.Baslik</h2>
+            <small class="text-white-50">
+                Yayınlanma Tarihi: @Model.Tarih.ToString("dd MMMM yyyy, dddd")
+            </small>
+        </div>
+        <div class="card-body p-5">
+            <p class="card-text fs-5" style="line-height: 1.8;">
+                @Model.Icerik
+            </p>
+        </div>
+        <div class="card-footer bg-white border-0 text-end p-3">
+            <a href="/Home/Index" class="btn btn-secondary px-4">
+                <i class="fa fa-arrow-left"></i> Ana Sayfaya Dön
+            </a>
+        </div>
+    </div>
+</div>

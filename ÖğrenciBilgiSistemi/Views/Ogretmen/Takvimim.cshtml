@@ -1,0 +1,82 @@
+﻿@model List<ÖğrenciBilgiSistemi.Models.Etkinlik>
+@{
+    ViewData["Title"] = "Takvimim"; Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="fa fa-calendar-check"></i> Kişisel Etkinlik Takvimi</h3>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#etkinlikModal">
+            <i class="fa fa-plus"></i> Yeni Etkinlik Ekle
+        </button>
+    </div>
+
+    @if (TempData["Mesaj"] != null)
+    {
+        <div class="alert alert-success">@TempData["Mesaj"]</div>
+    }
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="list-group">
+                @if (Model != null && Model.Count > 0)
+                {
+                    @foreach (var item in Model)
+                    {
+                        <div class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1 text-primary">@item.Baslik</h5>
+                                <small class="text-muted">@item.Tarih.ToString("dd.MM.yyyy HH:mm")</small>
+                            </div>
+                            <p class="mb-1">@item.Aciklama</p>
+
+                            <form asp-action="EtkinlikSil" method="post" class="mt-2 text-end">
+                                <input type="hidden" name="id" value="@item.EtkinlikId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Silmek istediğine emin misin?')">
+                                    <i class="fa fa-trash"></i> Sil
+                                </button>
+                            </form>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="fa fa-info-circle"></i> Henüz planlanmış bir etkinliğiniz yok. "Yeni Ekle" butonunu kullanın.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="etkinlikModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title">Yeni Etkinlik Planla</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="EtkinlikEkle" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Başlık</label>
+                        <input type="text" name="baslik" class="form-control" required placeholder="Örn: Bölüm Toplantısı">
+                    </div>
+                    <div class="mb-3">
+                        <label>Tarih ve Saat</label>
+                        <input type="datetime-local" name="tarih" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Açıklama</label>
+                        <textarea name="aciklama" class="form-control" rows="3" placeholder="Detaylar..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

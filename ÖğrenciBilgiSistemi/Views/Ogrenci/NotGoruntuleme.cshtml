@@ -1,0 +1,63 @@
+﻿@model List<ÖğrenciBilgiSistemi.Models.OgrenciNotModel>
+@{
+    ViewData["Title"] = "Notlarım"; Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h3><i class="fa fa-graduation-cap"></i> Not Durum Belgesi (Transkript)</h3>
+
+    <table class="table table-bordered mt-3 text-center">
+        <thead class="bg-secondary text-white">
+            <tr>
+                <th class="text-start">Ders Adı</th>
+                <th>Vize (%40)</th>
+                <th>Final (%60)</th>
+                <th>Ortalama</th>
+                <th>Harf</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                // Renk Ayarlaması:
+                // Geçtiyse YEŞİL, Kaldıysa KIRMIZI, Henüz belli değilse (Not Girilmedi) MAVİ/GRİ olsun.
+                string satirRengi = "";
+                string yaziRengi = "";
+
+                if (item.Durum == "Geçti")
+                {
+                    satirRengi = "table-success"; // Yeşilimsi
+                    yaziRengi = "text-success";
+                }
+                else if (item.Durum == "Kaldı")
+                {
+                    satirRengi = "table-danger"; // Kırmızımsı
+                    yaziRengi = "text-danger";
+                }
+                else
+                {
+                    satirRengi = ""; // Varsayılan (Beyaz/Gri)
+                    yaziRengi = "text-primary"; // Mavi (Devam ediyor anlamında)
+                }
+
+                <tr class="@satirRengi">
+                    <td class="fw-bold">@item.DersAdi</td>
+
+                    <td class="text-center">@(item.Vize == 0 ? "-" : item.Vize.ToString())</td>
+                    <td class="text-center">@(item.Final == 0 ? "-" : item.Final.ToString())</td>
+
+                    <td class="text-center fw-bold">
+                        @(item.Ortalama == 0 ? "-" : item.Ortalama.ToString())
+                    </td>
+
+                    <td class="text-center fw-bold">@item.Harf</td>
+
+                    <td class="text-center fw-bold @yaziRengi">
+                        @item.Durum
+                    </td>
+                </tr>
+            }
+        </tbody>>
+    </table>
+</div>

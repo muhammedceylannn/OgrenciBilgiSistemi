@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "mssql1": {
+      "restored": true,
+      "restoreTime": "2025-12-24T20:27:21.920082Z"
+    }
+  },
+  "parameters": {
+    "MuhammedOBS0634.subscriptionId": {
+      "Name": "MuhammedOBS0634.subscriptionId",
+      "Type": "subscription",
+      "Value": "8047ec86-d69f-431b-b6b4-d8c089905285"
+    },
+    "MuhammedOBS0634.resourceGroupName": {
+      "Name": "MuhammedOBS0634.resourceGroupName",
+      "Type": "resourceGroup",
+      "Value": "OkulÖdevÇalışması"
+    },
+    "MuhammedOBS0634.resourceGroupLocation": {
+      "Name": "MuhammedOBS0634.resourceGroupLocation",
+      "Type": null,
+      "Value": "canadacentral"
+    },
+    "MuhammedOBS0634.resourceName": {
+      "Name": "MuhammedOBS0634.resourceName",
+      "Type": null,
+      "Value": "MuhammedOBS0634"
+    }
+  }
+}

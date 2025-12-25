@@ -1,0 +1,100 @@
+﻿@using ÖğrenciBilgiSistemi.Models
+@model IEnumerable<AppUser>
+
+@{
+    ViewData["Title"] = ViewBag.ListeTuru;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">@ViewBag.ListeTuru</h1>
+        <a href="/Admin/KullaniciEkle" class="btn btn-sm btn-success shadow-sm">
+            <i class="fas fa-user-plus fa-sm text-white-50"></i> Yeni Kişi Ekle
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Sistemdeki Kişiler</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" width="100%" cellspacing="0">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Rol / No</th>
+                            <th>Ad Soyad</th>
+                            <th>Kullanıcı Adı</th>
+                            <th>Email</th>
+                            <th>Sınıf</th>
+                            <th style="width: 180px;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int sayac = 1;
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle">@sayac</td>
+                                    <td class="align-middle">
+                                        @if (item.OgrenciNo == "0" || string.IsNullOrEmpty(item.OgrenciNo))
+                                        {
+                                            // ÖĞRETMEN / PERSONEL İÇİN (KIRMIZI - CANLI)
+                                            <span class="badge badge-danger p-2" style="font-size: 90%;">Öğretmen/Yönetici</span>
+                                        }
+                                        else
+                                        {
+                                            // ÖĞRENCİ İÇİN (MAVİ - OKUNAKLI)
+                                            <span class="badge badge-primary p-2" style="font-size: 90%;">No: @item.OgrenciNo</span>
+                                        }
+                                    </td>
+                                    <td class="align-middle font-weight-bold">@item.Ad @item.Soyad</td>
+                                    <td class="align-middle">@item.UserName</td>
+                                    <td class="align-middle">@item.Email</td>
+                                    <td class="align-middle">
+                                        @if (item.Sinif > 0)
+                                        {
+                                            <span class="badge badge-secondary p-2">@item.Sinif .Sınıf</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td class="align-middle">
+                                        <a href="/Admin/KullaniciDuzenle/@item.Id" class="btn btn-primary btn-sm" title="Düzenle">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+
+                                        <a href="/Admin/KullaniciSil/@item.Id" class="btn btn-danger btn-sm" title="Sil"
+                                           onclick="return confirm('UYARI: @item.Ad @item.Soyad adlı kullanıcıyı silmek istediğinize emin misiniz?');">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                sayac++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center p-3">
+                                    <div class="alert alert-warning m-0">
+                                        Bu listede görüntülenecek kayıt bulunamadı.
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

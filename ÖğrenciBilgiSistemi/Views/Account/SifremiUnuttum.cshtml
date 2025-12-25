@@ -1,0 +1,68 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Giriş / Kayıt - Okul Sistemi</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(120deg, #2980b9, #8e44ad);
+            height: 100vh; /* Ekranın tamamını kapla */
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* HEM LOGIN HEM REGISTER KARTLARI İÇİN ORTAK AYAR */
+        .card, .login-card, .register-card {
+
+            width: 100%; /* Küçük ekranda tam genişlik al */
+            max-width: 400px; /* Ama PC'de 400px'i geçme */
+
+            margin: 20px; /* Telefondan kenarlardan yapışmasın diye boşluk */
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .link-footer {
+            font-size: 0.85rem;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card p-4 shadow" style="width: 400px;">
+        <h4 class="text-center mb-4">Şifre Sıfırlama</h4>
+
+        <form asp-action="KimlikDogrula" asp-controller="Account" method="post">
+            <div class="mb-3">
+                <label>Öğrenci No</label>
+                <input type="text" name="no" class="form-control" required placeholder="Örn: 2025001" />
+            </div>
+            <div class="mb-3">
+                <label>E-Posta Adresi</label>
+                <input type="email" name="email" class="form-control" required placeholder="Sisteme kayıtlı mailiniz" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Devam Et</button>
+
+            @if (ViewBag.Hata != null)
+            {
+                <div class="alert alert-danger mt-3 small">@ViewBag.Hata</div>
+            }
+        </form>
+        <div class="text-center mt-3">
+            <a href="/Account/Login" class="text-decoration-none small">Giriş Ekranına Dön</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+﻿@model ÖğrenciBilgiSistemi.Models.AppUser
+@{
+    ViewData["Title"] = "Bilgilerim"; Layout = "_Layout";
+}
+
+<div class="card shadow w-50 mx-auto mt-5">
+    <div class="card-header bg-primary text-white">
+        <h4><i class="fa fa-id-card"></i> Öğrenci Kimlik Bilgileri</h4>
+    </div>
+    <div class="card-body">
+        <p><strong>Öğrenci No:</strong> @Model.OgrenciNo</p>
+        <p><strong>Ad Soyad:</strong> @Model.Ad @Model.Soyad</p>
+        <p><strong>Sınıf:</strong> @Model.Sinif .Sınıf</p>
+        <p><strong>E-Posta:</strong> @Model.Email</p>
+        <p><strong>Kullanıcı Adı:</strong> @Model.UserName</p>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Bu dosya, Web projenizin yayımlama/paket işlemi tarafından kullanılıyor. MSBuild dosyasını düzenleyerek
+bu işlemin davranışını düzenleyebilirsiniz. Bununla ilgili daha fazla bilgi edinmek için https://go.microsoft.com/fwlink/?LinkID=208121 adresini ziyaret edin. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <History>True|2025-12-24T20:28:31.1782507Z||;True|2025-12-24T23:02:15.9829424+03:00||;</History>
+    <LastFailureDetails />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAgHhxeiVB1UeLkOMFyoyMAgAAAAACAAAAAAAQZgAAAAEAACAAAAAGj2tpH/e/e4lXkMjHq90bMR9EJmzek9vZs0sXY7ztGwAAAAAOgAAAAAIAACAAAAAv/+8vUi13dlgOXzCZqU8f2+heLyu1ij5Y6u82GqcbPCAAAAB/7HMMBSBvi9Fuym/4B9QaP4MSzl6XteJw5ZVR1xnClUAAAABwsTxl5rC5/sc4UK76YhHAtB4afE80c+Kf3F0DQyjsrXmGjCrVm/1XKJWyQC3qjTApjQeb26qYAtn+CkJowEHP</EncryptedPassword>
+  </PropertyGroup>
+  <ItemGroup>
+    <DestinationConnectionStrings Include="DefaultConnection">
+      <Value>Server=.\SQLEXPRESS%3bDatabase=OkulDb%3bTrusted_Connection=True%3bTrustServerCertificate=True%3b</Value>
+    </DestinationConnectionStrings>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Not Hesapla"; Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="card shadow w-50 mx-auto">
+        <div class="card-header bg-dark text-white">
+            <h4><i class="fa fa-calculator"></i> Geçme Notu Hesapla</h4>
+        </div>
+        <div class="card-body">
+            <p>Vize notunuzu girin, geçmek için finalden kaç almanız gerektiğini öğrenin.</p>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label>Vize Notunuz:</label>
+                    <input type="number" name="vize" class="form-control" required placeholder="0-100" max="100">
+                </div>
+                <div class="mb-3">
+                    <label>Hedeflediğiniz Ortalama:</label>
+                    <input type="number" name="hedefOrtalama" class="form-control" value="50" required>
+                    <small class="text-muted">Geçme notu genelde 50'dir.</small>
+                </div>
+                <button class="btn btn-warning w-100">Hesapla</button>
+            </form>
+
+            @if (ViewBag.Sonuc != null)
+            {
+                <div class="alert alert-info mt-3 fw-bold" style="white-space: pre-line;">
+                    @ViewBag.Sonuc
+                </div>
+            }
+        </div>
+    </div>
+</div>

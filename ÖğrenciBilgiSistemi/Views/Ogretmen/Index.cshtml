@@ -1,0 +1,201 @@
+﻿@model ÖğrenciBilgiSistemi.Models.AppUser
+@{
+    ViewData["Title"] = "Öğretmen Paneli";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="p-4 mb-4 rounded-3 shadow text-white d-flex align-items-center justify-content-between position-relative overflow-hidden"
+         style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+        <div style="z-index: 2;">
+            <h2 class="fw-bold mb-1">Merhaba, Hocam 👋</h2>
+            <h4 class="fw-light">@Model.Ad @Model.Soyad</h4>
+            <p class="mb-0 opacity-75 mt-2">
+                <i class="fa fa-id-badge me-2"></i>Akademik Personel Paneli
+            </p>
+        </div>
+        <div class="d-none d-md-block" style="z-index: 1;">
+            <i class="fa fa-chalkboard-teacher fa-6x" style="opacity: 0.2;"></i>
+        </div>
+        <div class="position-absolute top-0 end-0 p-3">
+            <i class="fa fa-shapes text-white opacity-10 fa-5x"></i>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100 text-white overflow-hidden" style="background: linear-gradient(to right, #f83600 0%, #f9d423 100%);">
+                <div class="card-body position-relative">
+                    <h5 class="card-title fw-bold"><i class="fa fa-envelope me-2"></i>Mesajlar</h5>
+                    <h2 class="fw-bold display-4 mt-2">@(ViewBag.MesajSayisi ?? 0)</h2>
+                    <p class="card-text opacity-75">Okunmamış İleti</p>
+                    <i class="fa fa-paper-plane fa-5x position-absolute top-50 end-0 translate-middle-y opacity-25 me-3"></i>
+                    <a href="/Mesaj/GelenKutusu" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100 text-white overflow-hidden" style="background: linear-gradient(to right, #00c6ff 0%, #0072ff 100%);">
+                <div class="card-body position-relative">
+                    <h5 class="card-title fw-bold"><i class="fa fa-book me-2"></i>Sorumlu Dersler</h5>
+                    <h2 class="fw-bold display-4 mt-2">@(ViewBag.DersSayisi ?? 0)</h2>
+                    <p class="card-text opacity-75">Aktif Dersiniz</p>
+                    <i class="fa fa-laptop-code fa-5x position-absolute top-50 end-0 translate-middle-y opacity-25 me-3"></i>
+                    <a href="/Ogretmen/DersProgrami" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100 text-white overflow-hidden" style="background: linear-gradient(to right, #11998e 0%, #38ef7d 100%);">
+                <div class="card-body position-relative">
+                    <h5 class="card-title fw-bold"><i class="fa fa-users me-2"></i>Öğrenci Sayısı</h5>
+                    <h2 class="fw-bold display-4 mt-2">@(ViewBag.OgrenciSayisi ?? 0)</h2>
+                    <p class="card-text opacity-75">Not Girilen Öğrenci</p>
+                    <i class="fa fa-user-graduate fa-5x position-absolute top-50 end-0 translate-middle-y opacity-25 me-3"></i>
+                    <a href="/Ogretmen/OgrenciListesi" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h5 class="mb-0 fw-bold text-dark"><i class="fa fa-chart-line text-primary me-2"></i> Ders Başarı Ortalamaları</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.GrafikDersler != null && ((List<string>)ViewBag.GrafikDersler).Count > 0)
+                    {
+                        <canvas id="hocaGrafigi" style="max-height: 350px; width: 100%;"></canvas>
+                    }
+                    else
+                    {
+                        <div class="alert alert-light text-center py-5">
+                            <i class="fa fa-chart-area fa-4x text-muted mb-3 opacity-50"></i>
+                            <h5 class="text-muted">Grafik verisi bulunamadı.</h5>
+                            <p class="small text-muted">Derslerinize ait not girişleri yapıldığında sınıf ortalamaları burada görünecektir.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h5 class="mb-0 fw-bold text-dark"><i class="fa fa-bolt text-warning me-2"></i> Hızlı İşlemler</h5>
+                </div>
+                <div class="list-group list-group-flush">
+
+                    <a href="/Ogretmen/NotGiris" class="list-group-item list-group-item-action py-3 d-flex align-items-center border-0 mb-1 rounded hover-bg">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 me-3">
+                            <i class="fa fa-pen fa-lg"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Not Girişi</h6>
+                            <small class="text-muted">Sınav sonuçlarını gir</small>
+                        </div>
+                        <i class="fa fa-chevron-right ms-auto text-muted small"></i>
+                    </a>
+
+                    <a href="/Ogretmen/OgrenciListesi" class="list-group-item list-group-item-action py-3 d-flex align-items-center border-0 mb-1 rounded hover-bg">
+                        <div class="bg-success bg-opacity-10 text-success rounded-circle p-3 me-3">
+                            <i class="fa fa-list-ol fa-lg"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Öğrenci Listesi</h6>
+                            <small class="text-muted">Ders alan öğrencileri gör</small>
+                        </div>
+                        <i class="fa fa-chevron-right ms-auto text-muted small"></i>
+                    </a>
+
+                    <a href="/Ogretmen/DersProgrami" class="list-group-item list-group-item-action py-3 d-flex align-items-center border-0 mb-1 rounded hover-bg">
+                        <div class="bg-info bg-opacity-10 text-info rounded-circle p-3 me-3">
+                            <i class="fa fa-calendar-alt fa-lg"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Ders Programı</h6>
+                            <small class="text-muted">Haftalık programın</small>
+                        </div>
+                        <i class="fa fa-chevron-right ms-auto text-muted small"></i>
+                    </a>
+
+                    <a href="/Mesaj/GelenKutusu" class="list-group-item list-group-item-action py-3 d-flex align-items-center border-0 rounded hover-bg">
+                        <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-3 me-3">
+                            <i class="fa fa-bullhorn fa-lg"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Duyuru & Mesaj</h6>
+                            <small class="text-muted">Öğrencilere ulaş</small>
+                        </div>
+                        <i class="fa fa-chevron-right ms-auto text-muted small"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Controller'dan gelen verileri güvenli şekilde alıyoruz
+    var dersler = @Html.Raw(Json.Serialize(ViewBag.GrafikDersler ?? new List<string>()));
+    var ortalamalar = @Html.Raw(Json.Serialize(ViewBag.GrafikOrtalamalar ?? new List<double>()));
+
+    if(dersler && dersler.length > 0) {
+        var ctx = document.getElementById('hocaGrafigi').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar', // Sınıfları karşılaştırmak için Bar grafik daha uygundur
+            data: {
+                labels: dersler,
+                datasets: [{
+                    label: 'Sınıf Ortalaması',
+                    data: ortalamalar,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false } // Tek veri olduğu için başlığı gizleyebiliriz
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: "rgba(0,0,0,0.05)" }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+<style>
+    .hover-bg:hover {
+        background-color: #f8f9fa;
+        transform: translateX(5px);
+        transition: all 0.2s ease;
+    }
+
+    .card {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+</style>

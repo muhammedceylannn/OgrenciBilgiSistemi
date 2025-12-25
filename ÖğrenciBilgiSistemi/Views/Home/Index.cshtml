@@ -1,0 +1,94 @@
+﻿@model AppUser
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container py-5">
+
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm border">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-bold text-primary">Hoşgeldiniz, @Model.Ad @Model.Soyad 👋</h1>
+            <p class="col-md-8 fs-4 mt-3">Okul Otomasyon Sistemine başarıyla giriş yaptınız.</p>
+            <p class="text-muted">Aşağıda yetkilerinize uygun işlem menülerini bulabilirsiniz. Yapmak istediğiniz işlemi seçerek devam edin.</p>
+        </div>
+    </div>
+
+    <div class="row align-items-md-stretch">
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="col-md-6 mb-4">
+                <div class="h-100 p-5 text-white bg-dark rounded-3 shadow">
+                    <div class="d-flex justify-content-between">
+                        <h2 class="fw-bold">Yönetim Paneli</h2>
+                        <i class="fa-solid fa-user-gear fa-3x"></i>
+                    </div>
+                    <p class="mt-3">Sistemdeki tüm kullanıcıları, dersleri ve duyuruları buradan yönetebilirsiniz.</p>
+                    <hr class="bg-light" />
+                    <ul class="mb-4">
+                        <li>👥 Öğrenci/Öğretmen Ekleme</li>
+                        <li>📢 Duyuru Yayınlama</li>
+                        <li>📈 Genel İstatistikler</li>
+                    </ul>
+                    <a href="/Admin/Index" class="btn btn-outline-light btn-lg w-100 fw-bold">Yönetim Paneline Git <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        }
+
+        @if (User.IsInRole("Ogretmen"))
+        {
+            <div class="col-md-6 mb-4">
+                <div class="h-100 p-5 bg-primary text-white rounded-3 shadow">
+                    <div class="d-flex justify-content-between">
+                        <h2 class="fw-bold">Öğretmen Odası</h2>
+                        <i class="fa-solid fa-chalkboard-user fa-3x"></i>
+                    </div>
+                    <p class="mt-3">Derslerinizi yönetmek ve not girişi yapmak için panelinizi kullanın.</p>
+                    <hr class="bg-white" />
+                    <ul class="mb-4">
+                        <li>📝 Sınav Notu Girişi</li>
+                        <li>📅 Ders Programı</li>
+                        <li>📈Öğrenci Listeleri</li>
+                    </ul>
+                    <a href="/Ogretmen/Index" class="btn btn-outline-light btn-lg w-100 fw-bold">Öğretmen Paneline Git <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        }
+
+        @if (User.IsInRole("Ogrenci"))
+        {
+            <div class="col-md-12 mb-4">
+                <div class="h-100 p-5 border bg-white rounded-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="fw-bold text-success">Öğrenci Portalı</h2>
+                            <p class="mt-2 text-muted">Ders notlarınızı, devamsızlık durumunuzu ve sınav tarihlerinizi buradan takip edebilirsiniz.</p>
+                        </div>
+                        <i class="fa-solid fa-graduation-cap fa-4x text-success opacity-50"></i>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="alert alert-info border-0">
+                                <strong>Okul Numaranız:</strong> @Model.OgrenciNo
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="alert alert-warning border-0">
+                                <strong>Sınıfınız:</strong> @Model.Sinif. Sınıf
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/Ogrenci/Index" class="btn btn-success btn-lg w-100 fw-bold mt-3">Öğrenci Paneline Git <i class="fa-solid fa-arrow-right ms-2"></i></a>
+
+                   
+                </div>
+            </div>
+        }
+
+    </div>
+
+    <div class="text-center mt-3 text-muted small">
+        &copy; 2025 Okul Otomasyon Sistemi - Tüm Hakları Saklıdır.
+    </div>
+</div>

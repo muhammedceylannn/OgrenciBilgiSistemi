@@ -1,0 +1,76 @@
+﻿@model List<ÖğrenciBilgiSistemi.Models.Mesajlar>
+
+@{
+    ViewData["Title"] = "Gelen Kutusu";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="fa fa-inbox"></i> Gelen Kutusu</h3>
+        <div>
+            <a href="/Mesaj/YeniMesaj" class="btn btn-primary">
+                <i class="fa fa-plus"></i> Yeni Mesaj
+            </a>
+            <a href="/Mesaj/GidenKutusu" class="btn btn-outline-secondary">
+                Giden Kutusu
+            </a>
+        </div>
+    </div>
+    <hr />
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 20%;">Gönderen (Kimden)</th>
+                    <th style="width: 20%;">Konu</th>
+                    <th style="width: 15%;">Tarih</th>
+                    <th style="width: 35%;">İçerik</th>
+                    <th style="width: 10%;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted p-4">
+                            <i class="fa fa-info-circle"></i> Henüz gelen bir mesajınız yok.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var m in Model)
+                    {
+                        // Okunmamış mesajları kalın (bold) gösterelim
+                        string okunduClass = m.OkunduMu ? "" : "fw-bold table-active";
+
+                        <tr class="@okunduClass">
+                            <td class="fw-bold text-primary">
+                                <i class="fa fa-user-circle"></i> @m.Gonderen
+                            </td>
+                            <td>@m.Baslik</td>
+                            <td>@m.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                @if (m.Icerik.Length > 40)
+                                {
+                                    @m.Icerik.Substring(0, 40) <text>...</text>
+                                }
+                                else
+                                {
+                                    @m.Icerik
+                                }
+                            </td>
+                            <td>
+                                <a href="/Mesaj/MesajOku/@m.MesajId" class="btn btn-sm btn-info text-white">
+                                    <i class="fa fa-eye"></i> Oku
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

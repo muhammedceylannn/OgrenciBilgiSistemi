@@ -1,0 +1,27 @@
+﻿@model List<ÖğrenciBilgiSistemi.Models.Dersler>
+@{
+    ViewData["Title"] = "Müfredat"; Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h3><i class="fa fa-book"></i> Bölüm Müfredatı (Tüm Dersler)</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Sınıf</th>
+                <th>Ders Adı</th>
+                <th>Hoca</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ders in Model)
+            {
+                <tr>
+                    <td><span class="badge bg-info">@ders.Sinif .Sınıf</span></td>
+                    <td>@ders.DersAdi</td>
+                    <td>@ders.OgretmenAdi</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

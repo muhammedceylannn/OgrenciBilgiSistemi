@@ -1,0 +1,26 @@
+﻿@model ÖğrenciBilgiSistemi.Models.AppUser
+@{
+    ViewData["Title"] = "Profilim"; Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow" style="max-width: 500px; margin: auto;">
+        <div class="card-body text-center">
+            <div class="mb-3">
+                <div class="bg-dark text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow" style="width: 100px; height: 100px; font-size: 40px;">
+                    A
+                </div>
+            </div>
+            <h3>@Model.UserName</h3> <span class="badge bg-danger mb-3">Sistem Yöneticisi</span>
+
+            <ul class="list-group list-group-flush text-start mt-3">
+                <li class="list-group-item"><strong><i class="fa fa-envelope"></i> E-Posta:</strong> @Model.Email</li>
+                <li class="list-group-item"><strong><i class="fa fa-id-card"></i> Yetki:</strong> Admin</li>
+            </ul>
+
+            <div class="mt-4">
+                <a href="/Admin/Index" class="btn btn-secondary w-100">Panele Dön</a>
+            </div>
+        </div>
+    </div>
+</div>

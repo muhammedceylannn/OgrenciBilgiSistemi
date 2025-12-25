@@ -1,0 +1,24 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-warning text-dark">
+            <h3><i class="fa fa-bullhorn"></i> Yeni Duyuru Yayınla</h3>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label>Duyuru Başlığı:</label>
+                    <input type="text" name="baslik" class="form-control" placeholder="Örn: Sınav Takvimi Hakkında" />
+                </div>
+                <div class="mb-3">
+                    <label>Duyuru İçeriği:</label>
+                    <textarea name="icerik" class="form-control" rows="5" placeholder="Duyuru metnini buraya yazın..."></textarea>
+                </div>
+                <button class="btn btn-primary">Yayınla</button>
+            </form>
+        </div>
+    </div>
+</div>

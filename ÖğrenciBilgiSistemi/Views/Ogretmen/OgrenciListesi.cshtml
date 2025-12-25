@@ -1,0 +1,54 @@
+﻿@model List<ÖğrenciBilgiSistemi.Models.AppUser>
+@{
+    ViewData["Title"] = "Öğrenci Listesi"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h3><i class="fa fa-list"></i> Ders Listesi / Yoklama</h3>
+
+    <div class="card p-3 mb-3 bg-light">
+        <form method="get" action="/Ogretmen/OgrenciListesi" class="row g-3">
+            <div class="col-auto">
+                <label class="col-form-label fw-bold">Ders Seçiniz:</label>
+            </div>
+            <div class="col-auto">
+                <select name="dersId" class="form-select">
+                    <option value="0">-- Seçiniz --</option>
+                    @foreach (var d in ViewBag.Dersler as List<ÖğrenciBilgiSistemi.Models.Dersler>)
+                    {
+                        <option value="@d.DersId">@d.DersAdi (@d.Sinif .Sınıf)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Öğrencileri Getir</button>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.SecilenDers != null)
+    {
+        <h5 class="text-success mb-3">@ViewBag.SecilenDers Dersi Öğrenci Listesi</h5>
+        <table class="table table-bordered">
+            <thead class="table-secondary">
+                <tr>
+                    <th>No</th>
+                    <th>Ad Soyad</th>
+                    <th>Email</th>
+                    <th>İmza</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ogr in Model)
+                {
+                    <tr>
+                        <td>@ogr.OgrenciNo</td>
+                        <td>@ogr.Ad @ogr.Soyad</td>
+                        <td>@ogr.Email</td>
+                        <td></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

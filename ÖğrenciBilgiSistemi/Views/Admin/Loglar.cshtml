@@ -1,0 +1,23 @@
+﻿@model List<string>
+@{
+    ViewData["Title"] = "Sistem Logları"; Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0"><i class="fa fa-list-ul"></i> Sistem Kayıtları</h4>
+        </div>
+        <div class="card-body p-0">
+            <ul class="list-group list-group-flush">
+                @foreach (var log in Model)
+                {
+                    <li class="list-group-item">
+                        <i class="fa fa-terminal text-muted me-2"></i> @log
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+    <a href="/Admin/Index" class="btn btn-secondary mt-3">Geri Dön</a>
+</div>

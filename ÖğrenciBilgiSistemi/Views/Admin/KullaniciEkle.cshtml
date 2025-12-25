@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Yeni Kullanıcı Ekle";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4><i class="fa fa-user-plus"></i> Yeni Kullanıcı Ekle</h4>
+                </div>
+                <div class="card-body">
+
+                    <div class="text-danger mb-3" asp-validation-summary="All"></div>
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label>Kullanıcı Adı</label>
+                            <input type="text" name="kadi" class="form-control" required placeholder="Örn: ahmet123">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Ad</label>
+                                <input type="text" name="ad" class="form-control" required placeholder="Örn: Ahmet">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Soyad</label>
+                                <input type="text" name="soyad" class="form-control" required placeholder="Örn: Yılmaz">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label>E-Posta</label>
+                            <input type="email" name="email" class="form-control" required placeholder="mail@ornek.com">
+                        </div>
+                        <div class="mb-3">
+                            <label>Şifre</label>
+                            <input type="text" name="sifre" class="form-control" required value="1234">
+                            <small class="text-muted">* Basit şifreler hata verebilir.</small>
+                        </div>
+                        <div class="mb-3">
+                            <label>Yetki / Rol</label>
+                            <select name="rol" class="form-select">
+                                <option value="Ogrenci">Öğrenci</option>
+                                <option value="Ogretmen">Öğretmen</option>
+                                <option value="Admin">Admin (Yönetici)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">KAYDET</button>
+                    </form>
+                </div>
+            </div>
+            <a href="/Admin/Index" class="btn btn-secondary mt-3">Geri Dön</a>
+        </div>
+    </div>
+</div>
