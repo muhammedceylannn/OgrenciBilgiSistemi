@@ -4,7 +4,7 @@ Bu proje, bir eğitim kurumunun öğrenci, ders ve not yönetimini dijitalleşti
 
 ## 🌐 Canlı Uygulama Linki
 Sistemi test etmek için buraya tıklayabilirsiniz:  
-👉 **[BURAYA AZURE LİNKİNİ YAPIŞTIR - Örn: https://muhammedobs0634.azurewebsites.net]**
+👉 **[ https://muhammedobs0634.azurewebsites.net]**
 
 ---
 
@@ -53,3 +53,4 @@ Bu proje bir eğitim çalışması (Final Ödevi) kapsamında geliştirilmiştir
 - **Lisans:** Bu projenin kodları **MIT Lisansı** ile korunmaktadır. Eğitim ve kişisel gelişim amacıyla incelenebilir veya kaynak gösterilerek kullanılabilir. Ticari amaçla kopyalanması veya kullanılması izne tabidir.
 
 ---
+
